@@ -1,6 +1,3 @@
-//clases
-class Contacto {}
-
 //funciones
 const crearContacto = () => {
   const modalCrearContacto = new bootstrap.Modal("#crearContacto");
