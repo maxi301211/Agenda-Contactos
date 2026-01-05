@@ -50,13 +50,8 @@
     <main>
       <div class="d-flex justify-content-between">
         <h1 class="container">Lista de contactos</h1>
-        <button type="button" class="btn btn-primary">
-          <i
-            class="bi bi-plus-circle"
-            data-bs-target="#crearContacto"
-            data-bs-toggle="modal"
-          ></i
-          >Agregar
+        <button type="button" class="btn btn-primary" id="btnCrearContacto">
+          <i class="bi bi-plus-circle"></i>Agregar
         </button>
       </div>
       <section class="table-responsive">
@@ -168,7 +163,24 @@
               aria-label="Close"
             ></button>
           </div>
-          <div class="modal-body"><p>aqui agregar formulario</p></div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="Nombre" class="form-label">Nombre</label>
+                <input
+                  type="nombre"
+                  class="form-control"
+                  id="Nombre"
+                  aria-describedby="emailHelp"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="Apellido" class="form-label">Apellido</label>
+                <input type="text" class="form-control" id="Apellido" />
+              </div>
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
