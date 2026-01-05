@@ -51,66 +51,127 @@
       <div class="d-flex justify-content-between">
         <h1 class="container">Lista de contactos</h1>
         <button type="button" class="btn btn-primary">
-          <i class="bi bi-plus-circle"></i>Agregar
+          <i
+            class="bi bi-plus-circle"
+            data-bs-target="#crearContacto"
+            data-bs-toggle="modal"
+          ></i
+          >Agregar
         </button>
       </div>
       <section class="table-responsive">
         <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">Nombre</th>
-      <th scope="col">Apellido</th>
-      <th scope="col">Tel.</th>
-      <th scope="col">Email</th>
-      <th scope="col">Acciones</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>3584569875</td>
-      <td>otto@email.com</td>
-      <td><button class="btn btn-warning"><i class="bi bi-pen"></i></button>
-      <button class="btn btn-danger"><i class="bi bi-trash-fill"></i></button>
-    <button class="btn btn-info"><i class="bi bi-eye-fill"></i></button></td>
-    </tr>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>3584569875</td>
-      <td>otto@email.com</td>
-      <td><button class="btn btn-warning"><i class="bi bi-pen"></i></button>
-      <button class="btn btn-danger"><i class="bi bi-trash-fill"></i></button>
-    <button class="btn btn-info"><i class="bi bi-eye-fill"></i></button></td>
-    </tr>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>3584569875</td>
-      <td>otto@email.com</td>
-      <td><button class="btn btn-warning"><i class="bi bi-pen"></i></button>
-      <button class="btn btn-danger"><i class="bi bi-trash-fill"></i></button>
-    <button class="btn btn-info"><i class="bi bi-eye-fill"></i></button></td>
-    </tr>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>3584569875</td>
-      <td>otto@email.com</td>
-      <td><button class="btn btn-warning"><i class="bi bi-pen"></i></button>
-      <button class="btn btn-danger"><i class="bi bi-trash-fill"></i></button>
-    <button class="btn btn-info"><i class="bi bi-eye-fill"></i></button></td>
-    </tr>
-  </tbody>
-</table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Apellido</th>
+              <th scope="col">Tel.</th>
+              <th scope="col">Email</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td>Mark</td>
+              <td>Otto</td>
+              <td>3584569875</td>
+              <td>otto@email.com</td>
+              <td>
+                <button class="btn btn-warning">
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button class="btn btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-info">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">1</th>
+              <td>Mark</td>
+              <td>Otto</td>
+              <td>3584569875</td>
+              <td>otto@email.com</td>
+              <td>
+                <button class="btn btn-warning">
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button class="btn btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-info">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">1</th>
+              <td>Mark</td>
+              <td>Otto</td>
+              <td>3584569875</td>
+              <td>otto@email.com</td>
+              <td>
+                <button class="btn btn-warning">
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button class="btn btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-info">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">1</th>
+              <td>Mark</td>
+              <td>Otto</td>
+              <td>3584569875</td>
+              <td>otto@email.com</td>
+              <td>
+                <button class="btn btn-warning">
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button class="btn btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-info">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
     </main>
+    <div
+      class="modal fade"
+      id="crearContacto"
+      tabindex="-1"
+      aria-labelledby="modalCreaContacto"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modalCreaContacto">
+              Agregar contacto
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body"><p>aqui agregar formulario</p></div>
+        </div>
+      </div>
+    </div>
     <footer class="bg-dark text-center py-4">
       <p>&copy; todos los deechos reservados</p>
     </footer>
