@@ -166,17 +166,67 @@
           <div class="modal-body">
             <form>
               <div class="mb-3">
-                <label for="Nombre" class="form-label">Nombre</label>
+                <label for="nombre" class="form-label">Nombre</label>
                 <input
-                  type="nombre"
+                  type="text"
                   class="form-control"
-                  id="Nombre"
-                  aria-describedby="emailHelp"
+                  id="nombre"
+                  aria-describedby="ingressar nombre"
+                  maxlength="50"
+                  minlength="3"
+                  placeholder="Ej: Juan"
                 />
               </div>
               <div class="mb-3">
-                <label for="Apellido" class="form-label">Apellido</label>
-                <input type="text" class="form-control" id="Apellido" />
+                <label for="apellido" class="form-label">Apellido</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="apellido"
+                  maxlength="50"
+                  minlength="3"
+                  placeholder="Ej: Perez"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  maxlength="50"
+                  minlength="3"
+                  placeholder="Ej: juanperez@email.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="telefono" class="form-label">Telefono</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefono"
+                  maxlength="15"
+                  minlength="3"
+                  placeholder="Ej: 1234567890"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="imagen" class="form-label">Imagen</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="imagen"
+                  placeholder="EJ: http://image"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="notas" class="form-label">Notas</label>
+                <textarea
+                  id="notas"
+                  class="form-control"
+                  placeholder="Agrega tus notas aquí"
+                  maxlength="300"
+                ></textarea>
               </div>
               <button type="submit" class="btn btn-primary">Submit</button>
             </form>

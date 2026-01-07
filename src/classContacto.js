@@ -5,12 +5,16 @@ export default class Contacto {
   #apellido;
   #telefono;
   #email;
-  constructor(nombre, apellido, telefono, email) {
+  #imagen;
+  #notas;
+  constructor(nombre, apellido, telefono, email, imagen, notas) {
     this.#id = crypto.randomUUID();
     this.#nombre = nombre;
     this.#apellido = apellido;
     this.#telefono = telefono;
     this.#email = email;
+    this.#imagen = imagen;
+    this.#notas = notas;
   }
   get id() {
     return this.#id;
@@ -39,7 +43,19 @@ export default class Contacto {
   get email() {
     return this.#email;
   }
-  set email(newTelefono) {
-    this.#email = newTelefono;
+  set email(newEmail) {
+    this.#email = newEmail;
+  }
+  get imagen() {
+    return this.#imagen;
+  }
+  set imagen(newImagen) {
+    this.#imagen = newImagen;
+  }
+  get notas() {
+    return this.#notas;
+  }
+  set notas(newNotas) {
+    this.#notas = newNotas;
   }
 }
