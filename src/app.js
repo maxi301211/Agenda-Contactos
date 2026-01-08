@@ -19,8 +19,17 @@ const crearContacto = () => {
   console.log(nuevoContacto);
   agenda.push(nuevoContacto);
   console.log(agenda)
-  formularioCrearContacto.reset()
+  guardarEnElLocalStorage()
+  limpiarFormulario()
 };
+
+const limpiarFormulario = ()=>{
+  formularioCrearContacto.reset()
+}
+
+const guardarEnElLocalStorage = ()=>{
+  localStorage.setItem('agendaKey', JSON.stringify(agenda))
+}
 
 //variables
 const btnCrearContacto = document.getElementById("btnCrearContacto");

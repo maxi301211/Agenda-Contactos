@@ -58,4 +58,15 @@ export default class Contacto {
   set notas(newNotas) {
     this.#notas = newNotas;
   }
+  toJSON() {
+    return {
+      id: this.id,
+      nombre: this.nombre,
+      apellido: this.apellido,
+      telefono: this.telefono,
+      email: this.email,
+      imagen: this.imagen,
+      notas: this.notas,
+    }
+  }
 }
