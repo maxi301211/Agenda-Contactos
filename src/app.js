@@ -34,8 +34,8 @@ const guardarEnElLocalStorage = ()=>{
 //variables
 const btnCrearContacto = document.getElementById("btnCrearContacto");
 const formularioCrearContacto = document.querySelector("form");
-const agenda = [];
-const inputNombre = document.getElementById("nombre");
+const agenda = JSON.parse(localStorage.getItem('agendaKey')) || [];
+const inputNombre = document.getElementById("nombre"); 
 const inputApellido = document.getElementById("apellido");
 const inputEmail = document.getElementById("email");
 const inputTelefono = document.getElementById("telefono");
