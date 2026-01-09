@@ -21,6 +21,12 @@ const crearContacto = () => {
   console.log(agenda)
   guardarEnElLocalStorage()
   limpiarFormulario()
+  dibujarFilaContacto(nuevoContacto, agenda.length)
+  Swal.fire({
+  title: "Contacto creado con exit!",
+  text: `El contacto de ${nuevoContacto.nombre} fue agregado con exito`,
+  icon: "success"
+});
 };
 
 const limpiarFormulario = ()=>{
@@ -29,6 +35,33 @@ const limpiarFormulario = ()=>{
 
 const guardarEnElLocalStorage = ()=>{
   localStorage.setItem('agendaKey', JSON.stringify(agenda))
+}
+
+const cargaDatosContacto = () => {
+  if(agenda.length !== 0){
+    agenda.map((contacto, index)=>dibujarFilaContacto(contacto, index+1))
+  }// TODO: mostrar un mensaje al usuario, no hay datos para mostrar
+}
+
+const dibujarFilaContacto = (contacto, index) => {
+  tablaContactos.innerHTML += `<tr>
+              <th scope="row">${index}</th>
+              <td>${contacto.nombre}</td>
+              <td>${contacto.apellido}</td>
+              <td>${contacto.telefono}</td>
+              <td>${contacto.email}</td>
+              <td>
+                <button class="btn btn-warning">
+                  <i class="bi bi-pen"></i>
+                </button>
+                <button class="btn btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+                <button class="btn btn-info">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </td>
+            </tr>`
 }
 
 //variables
@@ -41,6 +74,7 @@ const inputEmail = document.getElementById("email");
 const inputTelefono = document.getElementById("telefono");
 const inputImagen = document.getElementById("imagen");
 const inputNotas = document.getElementById("notas");
+const tablaContactos = document.getElementById('tablaContactos')
 
 //manejadores de eventos
 btnCrearContacto.addEventListener("click", abrirModalContacto);
@@ -48,3 +82,6 @@ formularioCrearContacto.addEventListener("submit", (e) => {
   e.preventDefault();
   crearContacto();
 });
+
+cargaDatosContacto()
+

@@ -6,6 +6,11 @@
     <title>Agenda de contactos</title>
     <meta name="description" content="Practica de operaciones del CRUD" />
     <meta name="author" content="Maximo Daniel Cajal Borquez" />
+
+    <link
+      href=" https://cdn.jsdelivr.net/npm/sweetalert2@11.26.17/dist/sweetalert2.min.css "
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/bootstrap.min.css" />
     <link
       rel="stylesheet"
@@ -66,80 +71,7 @@
               <th scope="col">Acciones</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1</th>
-              <td>Mark</td>
-              <td>Otto</td>
-              <td>3584569875</td>
-              <td>otto@email.com</td>
-              <td>
-                <button class="btn btn-warning">
-                  <i class="bi bi-pen"></i>
-                </button>
-                <button class="btn btn-danger">
-                  <i class="bi bi-trash-fill"></i>
-                </button>
-                <button class="btn btn-info">
-                  <i class="bi bi-eye-fill"></i>
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">1</th>
-              <td>Mark</td>
-              <td>Otto</td>
-              <td>3584569875</td>
-              <td>otto@email.com</td>
-              <td>
-                <button class="btn btn-warning">
-                  <i class="bi bi-pen"></i>
-                </button>
-                <button class="btn btn-danger">
-                  <i class="bi bi-trash-fill"></i>
-                </button>
-                <button class="btn btn-info">
-                  <i class="bi bi-eye-fill"></i>
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">1</th>
-              <td>Mark</td>
-              <td>Otto</td>
-              <td>3584569875</td>
-              <td>otto@email.com</td>
-              <td>
-                <button class="btn btn-warning">
-                  <i class="bi bi-pen"></i>
-                </button>
-                <button class="btn btn-danger">
-                  <i class="bi bi-trash-fill"></i>
-                </button>
-                <button class="btn btn-info">
-                  <i class="bi bi-eye-fill"></i>
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">1</th>
-              <td>Mark</td>
-              <td>Otto</td>
-              <td>3584569875</td>
-              <td>otto@email.com</td>
-              <td>
-                <button class="btn btn-warning">
-                  <i class="bi bi-pen"></i>
-                </button>
-                <button class="btn btn-danger">
-                  <i class="bi bi-trash-fill"></i>
-                </button>
-                <button class="btn btn-info">
-                  <i class="bi bi-eye-fill"></i>
-                </button>
-              </td>
-            </tr>
-          </tbody>
+          <tbody id="tablaContactos"></tbody>
         </table>
       </section>
     </main>
@@ -237,6 +169,7 @@
     <footer class="bg-dark text-center py-4">
       <p>&copy; todos los deechos reservados</p>
     </footer>
+    <script src=" https://cdn.jsdelivr.net/npm/sweetalert2@11.26.17/dist/sweetalert2.all.min.js "></script>
     <script src="src/bootstrap.js"></script>
     <script src="src/app.js" type="module"></script>
   </body>
