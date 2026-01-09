@@ -54,7 +54,7 @@ const dibujarFilaContacto = (contacto, index) => {
                 <button class="btn btn-warning">
                   <i class="bi bi-pen"></i>
                 </button>
-                <button class="btn btn-danger">
+                <button class="btn btn-danger" onclick='borrarContacto()'>
                   <i class="bi bi-trash-fill"></i>
                 </button>
                 <button class="btn btn-info">
@@ -62,6 +62,10 @@ const dibujarFilaContacto = (contacto, index) => {
                 </button>
               </td>
             </tr>`
+}
+
+window.borrarContacto = ()=>{
+  console.log('hola')
 }
 
 //variables
