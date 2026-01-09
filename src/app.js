@@ -21,6 +21,7 @@ const crearContacto = () => {
   console.log(agenda)
   guardarEnElLocalStorage()
   limpiarFormulario()
+  dibujarFilaContacto(nuevoContacto, agenda.length)
 };
 
 const limpiarFormulario = ()=>{
