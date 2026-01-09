@@ -18,30 +18,30 @@ const crearContacto = () => {
   );
   console.log(nuevoContacto);
   agenda.push(nuevoContacto);
-  console.log(agenda)
-  guardarEnElLocalStorage()
-  limpiarFormulario()
-  dibujarFilaContacto(nuevoContacto, agenda.length)
+  console.log(agenda);
+  guardarEnElLocalStorage();
+  limpiarFormulario();
+  dibujarFilaContacto(nuevoContacto, agenda.length);
   Swal.fire({
-  title: "Contacto creado con exit!",
-  text: `El contacto de ${nuevoContacto.nombre} fue agregado con exito`,
-  icon: "success"
-});
+    title: "Contacto creado con exit!",
+    text: `El contacto de ${nuevoContacto.nombre} fue agregado con exito`,
+    icon: "success",
+  });
 };
 
-const limpiarFormulario = ()=>{
-  formularioCrearContacto.reset()
-}
+const limpiarFormulario = () => {
+  formularioCrearContacto.reset();
+};
 
-const guardarEnElLocalStorage = ()=>{
-  localStorage.setItem('agendaKey', JSON.stringify(agenda))
-}
+const guardarEnElLocalStorage = () => {
+  localStorage.setItem("agendaKey", JSON.stringify(agenda));
+};
 
 const cargaDatosContacto = () => {
-  if(agenda.length !== 0){
-    agenda.map((contacto, index)=>dibujarFilaContacto(contacto, index+1))
-  }// TODO: mostrar un mensaje al usuario, no hay datos para mostrar
-}
+  if (agenda.length !== 0) {
+    agenda.map((contacto, index) => dibujarFilaContacto(contacto, index + 1));
+  } // TODO: mostrar un mensaje al usuario, no hay datos para mostrar
+};
 
 const dibujarFilaContacto = (contacto, index) => {
   tablaContactos.innerHTML += `<tr>
@@ -54,31 +54,33 @@ const dibujarFilaContacto = (contacto, index) => {
                 <button class="btn btn-warning">
                   <i class="bi bi-pen"></i>
                 </button>
-                <button class="btn btn-danger" onclick='borrarContacto()'>
+                <button class="btn btn-danger" onclick='borrarContacto("${contacto.id}")'>
                   <i class="bi bi-trash-fill"></i>
                 </button>
                 <button class="btn btn-info">
                   <i class="bi bi-eye-fill"></i>
                 </button>
               </td>
-            </tr>`
-}
+            </tr>`;
+};
 
-window.borrarContacto = ()=>{
-  console.log('hola')
-}
+window.borrarContacto = (id) => {
+  const posicionContacto = agenda.findIndex((contacto) => contacto.id === id);
+  agenda.splice(posicionContacto, 1);
+  guardarEnElLocalStorage();
+};
 
 //variables
 const btnCrearContacto = document.getElementById("btnCrearContacto");
 const formularioCrearContacto = document.querySelector("form");
-const agenda = JSON.parse(localStorage.getItem('agendaKey')) || [];
-const inputNombre = document.getElementById("nombre"); 
+const agenda = JSON.parse(localStorage.getItem("agendaKey")) || [];
+const inputNombre = document.getElementById("nombre");
 const inputApellido = document.getElementById("apellido");
 const inputEmail = document.getElementById("email");
 const inputTelefono = document.getElementById("telefono");
 const inputImagen = document.getElementById("imagen");
 const inputNotas = document.getElementById("notas");
-const tablaContactos = document.getElementById('tablaContactos')
+const tablaContactos = document.getElementById("tablaContactos");
 
 //manejadores de eventos
 btnCrearContacto.addEventListener("click", abrirModalContacto);
@@ -87,5 +89,4 @@ formularioCrearContacto.addEventListener("submit", (e) => {
   crearContacto();
 });
 
-cargaDatosContacto()
-
+cargaDatosContacto();
