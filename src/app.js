@@ -45,7 +45,7 @@ const cargaDatosContacto = () => {
 
 const dibujarFilaContacto = (contacto, index) => {
   tablaContactos.innerHTML += `<tr>
-              <th scope="row">${index}</th>
+              <th scope="row" id="indexTabla">${index}</th>
               <td>${contacto.nombre}</td>
               <td>${contacto.apellido}</td>
               <td>${contacto.telefono}</td>
@@ -64,12 +64,17 @@ const dibujarFilaContacto = (contacto, index) => {
             </tr>`;
 };
 
+const actualizarIndiceTabla = () => {
+  const filas = tablaContactos.querySelectorAll("tr th");
+  filas.forEach((celda, index) => celda.textContent = index + 1);
+};
 
 window.borrarContacto = (id) => {
   const posicionContacto = agenda.findIndex((contacto) => contacto.id === id);
   agenda.splice(posicionContacto, 1);
   guardarEnElLocalStorage();
-  tablaContactos.removeChild(tablaContactos.children[posicionContacto])
+  tablaContactos.removeChild(tablaContactos.children[posicionContacto]);
+  actualizarIndiceTabla()
 };
 
 //variables
