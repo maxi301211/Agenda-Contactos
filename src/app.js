@@ -22,6 +22,11 @@ const crearContacto = () => {
   guardarEnElLocalStorage()
   limpiarFormulario()
   dibujarFilaContacto(nuevoContacto, agenda.length)
+  Swal.fire({
+  title: "Contacto creado con exit!",
+  text: `El contacto de ${nuevoContacto.nombre} fue agregado con exito`,
+  icon: "success"
+});
 };
 
 const limpiarFormulario = ()=>{
@@ -79,3 +84,4 @@ formularioCrearContacto.addEventListener("submit", (e) => {
 });
 
 cargaDatosContacto()
+
