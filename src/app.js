@@ -64,10 +64,12 @@ const dibujarFilaContacto = (contacto, index) => {
             </tr>`;
 };
 
+
 window.borrarContacto = (id) => {
   const posicionContacto = agenda.findIndex((contacto) => contacto.id === id);
   agenda.splice(posicionContacto, 1);
   guardarEnElLocalStorage();
+  tablaContactos.removeChild(tablaContactos.children[posicionContacto])
 };
 
 //variables
