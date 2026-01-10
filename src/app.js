@@ -16,14 +16,12 @@ const crearContacto = () => {
     inputImagen.value,
     inputNotas.value
   );
-  console.log(nuevoContacto);
   agenda.push(nuevoContacto);
-  console.log(agenda);
   guardarEnElLocalStorage();
   limpiarFormulario();
   dibujarFilaContacto(nuevoContacto, agenda.length);
   Swal.fire({
-    title: "Contacto creado con exit!",
+    title: "Contacto creado con exito!",
     text: `El contacto de ${nuevoContacto.nombre} fue agregado con exito`,
     icon: "success",
   });
@@ -66,15 +64,35 @@ const dibujarFilaContacto = (contacto, index) => {
 
 const actualizarIndiceTabla = () => {
   const filas = tablaContactos.querySelectorAll("tr th");
-  filas.forEach((celda, index) => celda.textContent = index + 1);
+  filas.forEach((celda, index) => (celda.textContent = index + 1));
 };
 
 window.borrarContacto = (id) => {
-  const posicionContacto = agenda.findIndex((contacto) => contacto.id === id);
-  agenda.splice(posicionContacto, 1);
-  guardarEnElLocalStorage();
-  tablaContactos.removeChild(tablaContactos.children[posicionContacto]);
-  actualizarIndiceTabla()
+  Swal.fire({
+    title: "Estas por elimnar un contacto",
+    text: "Si lo eliminas, no se podrá revertir!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#56cc9d",
+    cancelButtonColor: "#ff7851",
+    confirmButtonText: "Borrar",
+    cancelButtonText: "Cancelar",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const posicionContacto = agenda.findIndex(
+        (contacto) => contacto.id === id
+      );
+      agenda.splice(posicionContacto, 1);
+      guardarEnElLocalStorage();
+      tablaContactos.removeChild(tablaContactos.children[posicionContacto]);
+      Swal.fire({
+        title: "Contacto elimniado con exito!",
+        text: `El contacto de ${nuevoContacto.nombre} fue eliminado con exito`,
+        icon: "success",
+      });
+      actualizarIndiceTabla();
+    }
+  });
 };
 
 //variables
